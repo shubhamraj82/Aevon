@@ -1,0 +1,9 @@
+{
+    "name": "aveon",
+    "version": "1.0.0",
+    "workspaces": ["packages/*"],
+
+    "scripts": {
+      "dev:aevon": "bun run --watch packages/aevon/src/index.tsx"
+    }
+  }
