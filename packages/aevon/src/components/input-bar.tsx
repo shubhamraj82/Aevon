@@ -7,6 +7,7 @@ import type { TextareaRenderable } from "@opentui/core";
 import { useRenderer } from "@opentui/react";
 import type {Command} from "./command-menu/types"
 import {useCommandMenu} from "./command-menu/use-command-menu";
+import { useToast } from "../providers/toast";
 
 type props={
     onSubmit: (text: string) => void;
@@ -24,6 +25,7 @@ export function InputBar({onSubmit,disabled=false}:props) {
     const textareaRef = useRef<TextareaRenderable | null>(null);
     const onSubmitRef=useRef<()=> void>(()=>{});
     const renderer = useRenderer();
+    const toast = useToast();
     const {
          showCommandMenu,
         commandQuery,
@@ -63,11 +65,12 @@ export function InputBar({onSubmit,disabled=false}:props) {
         if(command.action){
             command.action({
                 exit:()=>renderer.destroy(),
+                toast,
             });
         }else{
             textarea.insertText(command.value + " ");
         }
-    },[renderer]);
+    },[renderer,toast]);
 
     const handleCommandExecute = useCallback((index:number)=>{
         const command = resolveCommand(index);
